@@ -1,0 +1,521 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Vigneshwaran B — MBA | Banking & Finance</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet"/>
+<style>
+  :root {
+    --gold: #C9A84C;
+    --gold-light: #E8C97A;
+    --gold-pale: #F5EDD3;
+    --navy: #0D1B2A;
+    --navy-mid: #1A2E42;
+    --navy-soft: #243B55;
+    --cream: #FAF7F0;
+    --text-light: #8B9BAB;
+    --white: #FFFFFF;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--cream);
+    color: var(--navy);
+    overflow-x: hidden;
+  }
+
+  /* ── NAV ── */
+  nav {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+    background: rgba(13,27,42,0.96);
+    backdrop-filter: blur(12px);
+    display: flex; justify-content: space-between; align-items: center;
+    padding: 18px 60px;
+    border-bottom: 1px solid rgba(201,168,76,0.2);
+  }
+  .nav-logo {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.3rem; font-weight: 700;
+    color: var(--gold);
+    letter-spacing: 0.04em;
+  }
+  .nav-links { display: flex; gap: 36px; }
+  .nav-links a {
+    color: rgba(255,255,255,0.7);
+    text-decoration: none; font-size: 0.85rem;
+    letter-spacing: 0.12em; text-transform: uppercase; font-weight: 500;
+    transition: color 0.2s;
+  }
+  .nav-links a:hover { color: var(--gold); }
+
+  /* ── HERO ── */
+  .hero {
+    min-height: 100vh;
+    background: var(--navy);
+    display: flex; align-items: center;
+    position: relative; overflow: hidden;
+    padding: 120px 60px 80px;
+  }
+  .hero::before {
+    content: '';
+    position: absolute; inset: 0;
+    background:
+      radial-gradient(ellipse 600px 500px at 80% 50%, rgba(201,168,76,0.07) 0%, transparent 70%),
+      radial-gradient(ellipse 400px 400px at 10% 80%, rgba(201,168,76,0.04) 0%, transparent 60%);
+  }
+  .hero-grid {
+    position: relative; z-index: 2;
+    display: grid; grid-template-columns: 1fr 380px;
+    gap: 80px; align-items: center;
+    max-width: 1200px; margin: 0 auto; width: 100%;
+  }
+  .hero-label {
+    font-size: 0.75rem; letter-spacing: 0.25em; text-transform: uppercase;
+    color: var(--gold); font-weight: 500; margin-bottom: 20px;
+    display: flex; align-items: center; gap: 12px;
+  }
+  .hero-label::before {
+    content: ''; display: block;
+    width: 40px; height: 1px; background: var(--gold);
+  }
+  h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(3rem, 5vw, 5.5rem);
+    font-weight: 900; line-height: 1.0;
+    color: var(--white);
+    margin-bottom: 8px;
+  }
+  h1 span { color: var(--gold); }
+  .hero-subtitle {
+    font-size: 1rem; color: rgba(255,255,255,0.5);
+    letter-spacing: 0.1em; text-transform: uppercase;
+    font-weight: 300; margin-bottom: 32px; margin-top: 4px;
+  }
+  .hero-objective {
+    font-size: 1.05rem; line-height: 1.75;
+    color: rgba(255,255,255,0.65); max-width: 540px;
+    margin-bottom: 40px;
+  }
+  .hero-contacts {
+    display: flex; flex-wrap: wrap; gap: 24px;
+  }
+  .contact-item {
+    display: flex; align-items: center; gap: 10px;
+    color: rgba(255,255,255,0.6); font-size: 0.88rem;
+  }
+  .contact-item .icon {
+    width: 32px; height: 32px; border-radius: 50%;
+    background: rgba(201,168,76,0.12);
+    border: 1px solid rgba(201,168,76,0.25);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 0.85rem;
+  }
+  .hero-photo-wrap {
+    display: flex; align-items: center; justify-content: center;
+  }
+  .photo-frame {
+    width: 300px; height: 360px;
+    position: relative;
+  }
+  .photo-frame::before {
+    content: '';
+    position: absolute; inset: -2px;
+    border: 2px solid var(--gold);
+    border-radius: 4px 80px 4px 80px;
+    opacity: 0.5;
+    animation: pulse-border 3s ease-in-out infinite;
+  }
+  @keyframes pulse-border {
+    0%, 100% { opacity: 0.3; transform: scale(1); }
+    50% { opacity: 0.7; transform: scale(1.01); }
+  }
+  .photo-placeholder {
+    width: 100%; height: 100%;
+    background: linear-gradient(135deg, var(--navy-mid), var(--navy-soft));
+    border-radius: 4px 80px 4px 80px;
+    display: flex; align-items: center; justify-content: center;
+    font-family: 'Playfair Display', serif;
+    font-size: 5rem; font-weight: 900;
+    color: var(--gold); opacity: 0.6;
+    overflow: hidden;
+    position: relative;
+  }
+  .photo-placeholder::after {
+    content: '';
+    position: absolute; inset: 0;
+    background: linear-gradient(180deg, transparent 60%, rgba(13,27,42,0.5));
+  }
+  .photo-badge {
+    position: absolute; bottom: -16px; right: -16px;
+    background: var(--gold);
+    color: var(--navy);
+    font-size: 0.7rem; font-weight: 700;
+    letter-spacing: 0.1em; text-transform: uppercase;
+    padding: 8px 16px; border-radius: 2px;
+  }
+
+  /* ── SECTIONS COMMON ── */
+  section {
+    padding: 100px 60px;
+    max-width: 1200px; margin: 0 auto;
+  }
+  .section-label {
+    font-size: 0.72rem; letter-spacing: 0.28em; text-transform: uppercase;
+    color: var(--gold); font-weight: 500;
+    display: flex; align-items: center; gap: 10px;
+    margin-bottom: 14px;
+  }
+  .section-label::before {
+    content: ''; width: 30px; height: 1px; background: var(--gold); display: block;
+  }
+  h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(2rem, 3vw, 3rem);
+    font-weight: 700; color: var(--navy);
+    margin-bottom: 56px; line-height: 1.15;
+  }
+
+  /* ── EDUCATION ── */
+  .edu-section { background: var(--white); padding: 100px 0; }
+  .edu-inner { max-width: 1200px; margin: 0 auto; padding: 0 60px; }
+  .edu-cards { display: grid; grid-template-columns: 1fr 1fr; gap: 28px; }
+  .edu-card {
+    background: var(--cream);
+    border: 1px solid rgba(201,168,76,0.2);
+    border-radius: 12px; padding: 36px 36px;
+    position: relative; overflow: hidden;
+    transition: transform 0.3s, box-shadow 0.3s;
+  }
+  .edu-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 20px 60px rgba(201,168,76,0.12);
+  }
+  .edu-card::before {
+    content: '';
+    position: absolute; top: 0; left: 0;
+    width: 4px; height: 100%;
+    background: linear-gradient(180deg, var(--gold), var(--gold-light));
+    border-radius: 4px 0 0 4px;
+  }
+  .edu-year {
+    font-size: 0.75rem; letter-spacing: 0.15em; text-transform: uppercase;
+    color: var(--gold); font-weight: 500; margin-bottom: 12px;
+  }
+  .edu-degree {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.35rem; font-weight: 700; color: var(--navy);
+    margin-bottom: 8px; line-height: 1.25;
+  }
+  .edu-inst {
+    font-size: 0.9rem; color: var(--text-light); font-weight: 400;
+  }
+  .edu-badge {
+    display: inline-block; margin-top: 16px;
+    background: rgba(201,168,76,0.1); border: 1px solid rgba(201,168,76,0.3);
+    color: var(--gold); font-size: 0.7rem; font-weight: 600;
+    letter-spacing: 0.1em; text-transform: uppercase;
+    padding: 5px 12px; border-radius: 2px;
+  }
+
+  /* ── SKILLS ── */
+  .skills-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; }
+  .skill-card {
+    background: var(--white);
+    border: 1px solid rgba(201,168,76,0.15);
+    border-radius: 12px; padding: 30px 28px;
+    transition: transform 0.3s, box-shadow 0.3s;
+  }
+  .skill-card:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 12px 40px rgba(201,168,76,0.1);
+  }
+  .skill-icon {
+    font-size: 2rem; margin-bottom: 16px;
+  }
+  .skill-title {
+    font-weight: 600; font-size: 0.95rem;
+    color: var(--navy); margin-bottom: 6px;
+  }
+  .skill-desc {
+    font-size: 0.83rem; color: var(--text-light); line-height: 1.6;
+  }
+
+  /* ── CERTS & INTERESTS ── */
+  .two-col { display: grid; grid-template-columns: 1fr 1fr; gap: 60px; }
+  .cert-list, .interest-list { list-style: none; }
+  .cert-list li, .interest-list li {
+    display: flex; align-items: center; gap: 14px;
+    padding: 16px 0;
+    border-bottom: 1px solid rgba(201,168,76,0.1);
+    font-size: 0.95rem; color: var(--navy);
+  }
+  .cert-list li::before, .interest-list li::before {
+    content: '';
+    width: 8px; height: 8px; flex-shrink: 0;
+    background: var(--gold); border-radius: 50%;
+  }
+
+  /* ── STRENGTHS ── */
+  .strengths-section { background: var(--navy); padding: 100px 0; }
+  .strengths-inner { max-width: 1200px; margin: 0 auto; padding: 0 60px; }
+  .strengths-inner h2 { color: var(--white); }
+  .strengths-inner .section-label { color: var(--gold); }
+  .strengths-grid { display: flex; flex-wrap: wrap; gap: 16px; }
+  .strength-chip {
+    background: rgba(201,168,76,0.08);
+    border: 1px solid rgba(201,168,76,0.25);
+    color: var(--gold-light);
+    padding: 14px 28px; border-radius: 50px;
+    font-size: 0.9rem; font-weight: 500;
+    transition: background 0.2s, transform 0.2s;
+    cursor: default;
+  }
+  .strength-chip:hover {
+    background: rgba(201,168,76,0.18);
+    transform: scale(1.04);
+  }
+
+  /* ── CONTACT STRIP ── */
+  .contact-section {
+    background: linear-gradient(135deg, var(--navy-mid), var(--navy-soft));
+    padding: 80px 60px; text-align: center;
+  }
+  .contact-section h2 {
+    color: var(--white); margin-bottom: 16px;
+  }
+  .contact-section p {
+    color: rgba(255,255,255,0.55); font-size: 1rem; margin-bottom: 40px;
+  }
+  .contact-links {
+    display: flex; justify-content: center; flex-wrap: wrap; gap: 20px;
+  }
+  .contact-btn {
+    display: inline-flex; align-items: center; gap: 10px;
+    padding: 14px 32px; border-radius: 4px;
+    font-size: 0.9rem; font-weight: 500; text-decoration: none;
+    transition: all 0.25s;
+  }
+  .contact-btn.primary {
+    background: var(--gold); color: var(--navy);
+  }
+  .contact-btn.primary:hover { background: var(--gold-light); }
+  .contact-btn.outline {
+    border: 1px solid rgba(201,168,76,0.4); color: var(--gold);
+  }
+  .contact-btn.outline:hover {
+    background: rgba(201,168,76,0.08);
+  }
+
+  /* ── FOOTER ── */
+  footer {
+    background: var(--navy); text-align: center;
+    padding: 28px; color: rgba(255,255,255,0.3);
+    font-size: 0.8rem; letter-spacing: 0.06em;
+    border-top: 1px solid rgba(201,168,76,0.1);
+  }
+
+  /* ── FADE-IN ANIMATION ── */
+  .fade-up {
+    opacity: 0; transform: translateY(30px);
+    animation: fadeUp 0.7s ease forwards;
+  }
+  @keyframes fadeUp {
+    to { opacity: 1; transform: translateY(0); }
+  }
+  .delay-1 { animation-delay: 0.1s; }
+  .delay-2 { animation-delay: 0.2s; }
+  .delay-3 { animation-delay: 0.35s; }
+  .delay-4 { animation-delay: 0.5s; }
+  .delay-5 { animation-delay: 0.65s; }
+
+  /* ── RESPONSIVE ── */
+  @media (max-width: 900px) {
+    nav { padding: 16px 24px; }
+    .nav-links { display: none; }
+    .hero { padding: 100px 24px 60px; }
+    .hero-grid { grid-template-columns: 1fr; gap: 50px; }
+    .hero-photo-wrap { display: none; }
+    section { padding: 70px 24px; }
+    .edu-section .edu-inner, .strengths-inner { padding: 0 24px; }
+    .edu-cards { grid-template-columns: 1fr; }
+    .skills-grid { grid-template-columns: 1fr 1fr; }
+    .two-col { grid-template-columns: 1fr; }
+    .contact-section { padding: 60px 24px; }
+  }
+  @media (max-width: 600px) {
+    .skills-grid { grid-template-columns: 1fr; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-logo">Vigneshwaran B</div>
+  <div class="nav-links">
+    <a href="#about">About</a>
+    <a href="#education">Education</a>
+    <a href="#skills">Skills</a>
+    <a href="#certifications">Certifications</a>
+    <a href="#contact">Contact</a>
+  </div>
+</nav>
+
+<!-- HERO -->
+<div class="hero" id="about">
+  <div class="hero-grid">
+    <div>
+      <p class="hero-label fade-up delay-1">Portfolio</p>
+      <h1 class="fade-up delay-2">Vignesh<span>waran</span><br>B</h1>
+      <p class="hero-subtitle fade-up delay-2">MBA — Banking &amp; Finance</p>
+      <p class="hero-objective fade-up delay-3">
+        Ambitious MBA student specializing in Banking and Finance with a strong foundation in commerce and accounting. Seeking an internship to apply technical skills in Tally and Office Automation to solve real-world financial challenges.
+      </p>
+      <div class="hero-contacts fade-up delay-4">
+        <div class="contact-item">
+          <div class="icon">📞</div>
+          <span>9443764865</span>
+        </div>
+        <div class="contact-item">
+          <div class="icon">✉️</div>
+          <span>b.vignes.tamil@gmail.com</span>
+        </div>
+        <div class="contact-item">
+          <div class="icon">📍</div>
+          <span>Pudukkottai, Tamil Nadu</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="hero-photo-wrap fade-up delay-5">
+      <div class="photo-frame">
+        <div class="photo-placeholder">VB</div>
+        <div class="photo-badge">MBA Candidate</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- EDUCATION -->
+<div class="edu-section" id="education">
+  <div class="edu-inner">
+    <p class="section-label">Academic Background</p>
+    <h2>Education</h2>
+    <div class="edu-cards">
+      <div class="edu-card">
+        <p class="edu-year">2025 – 2027 · Pursuing</p>
+        <p class="edu-degree">MBA — Banking &amp; Finance</p>
+        <p class="edu-inst">Alagappa University, Karaikudi</p>
+        <span class="edu-badge">Post Graduate</span>
+      </div>
+      <div class="edu-card">
+        <p class="edu-year">2022 – 2025 · Completed</p>
+        <p class="edu-degree">B.Com — Bachelor of Commerce</p>
+        <p class="edu-inst">H.H. The Rajah's College, Pudukkottai</p>
+        <span class="edu-badge">Under Graduate</span>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- SKILLS -->
+<section id="skills">
+  <p class="section-label">What I Bring</p>
+  <h2>Skills &amp; Competencies</h2>
+  <div class="skills-grid">
+    <div class="skill-card">
+      <div class="skill-icon">📊</div>
+      <div class="skill-title">Tally (Certified)</div>
+      <div class="skill-desc">Certificate course in Tally for financial accounting, data entry, and ledger management.</div>
+    </div>
+    <div class="skill-card">
+      <div class="skill-icon">💼</div>
+      <div class="skill-title">Financial Accounting</div>
+      <div class="skill-desc">Strong grasp of accounting fundamentals, bookkeeping, and documentation.</div>
+    </div>
+    <div class="skill-card">
+      <div class="skill-icon">🖥️</div>
+      <div class="skill-title">Office Automation (Diploma)</div>
+      <div class="skill-desc">Advanced proficiency in MS Excel, Word, and PowerPoint for business workflows.</div>
+    </div>
+    <div class="skill-card">
+      <div class="skill-icon">📁</div>
+      <div class="skill-title">Data Entry &amp; Documentation</div>
+      <div class="skill-desc">Accurate, organized data handling and professional document preparation.</div>
+    </div>
+    <div class="skill-card">
+      <div class="skill-icon">🤝</div>
+      <div class="skill-title">Team Coordination</div>
+      <div class="skill-desc">Collaborative approach to supporting team goals in finance and operations environments.</div>
+    </div>
+    <div class="skill-card">
+      <div class="skill-icon">🏦</div>
+      <div class="skill-title">Banking &amp; Finance Domain</div>
+      <div class="skill-desc">Specialized knowledge in banking operations, financial services, and customer relations.</div>
+    </div>
+  </div>
+</section>
+
+<!-- CERTIFICATIONS & INTERESTS -->
+<div style="background: var(--white); padding: 0 0 0 0;">
+  <section id="certifications" style="padding-bottom: 0;">
+    <div class="two-col">
+      <div>
+        <p class="section-label">Credentials</p>
+        <h2>Certifications</h2>
+        <ul class="cert-list">
+          <li>Certificate Course in Tally (Financial Accounting)</li>
+          <li>Diploma in Office Automation (DOA)</li>
+        </ul>
+      </div>
+      <div>
+        <p class="section-label">Focus Areas</p>
+        <h2>Areas of Interest</h2>
+        <ul class="interest-list">
+          <li>Banking Operations</li>
+          <li>Financial Services</li>
+          <li>Data Handling &amp; Documentation</li>
+          <li>Accounting &amp; Customer Service</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+</div>
+
+<!-- STRENGTHS -->
+<div class="strengths-section">
+  <div class="strengths-inner">
+    <p class="section-label">Character</p>
+    <h2>Personal Strengths</h2>
+    <div class="strengths-grid">
+      <div class="strength-chip">⚡ Quick Learner</div>
+      <div class="strength-chip">🎯 Hardworking &amp; Sincere</div>
+      <div class="strength-chip">🌟 Positive Attitude</div>
+      <div class="strength-chip">🤝 Good Team Player</div>
+      <div class="strength-chip">🏏 Cricket Enthusiast</div>
+      <div class="strength-chip">🇮🇳 Indian National</div>
+    </div>
+  </div>
+</div>
+
+<!-- CONTACT -->
+<div class="contact-section" id="contact">
+  <h2>Let's Connect</h2>
+  <p>Open to internship opportunities in Banking, Finance, and Accounting</p>
+  <div class="contact-links">
+    <a href="tel:9443764865" class="contact-btn primary">📞 Call Me</a>
+    <a href="mailto:b.vignes.tamil@gmail.com" class="contact-btn outline">✉️ Send Email</a>
+  </div>
+</div>
+
+<footer>
+  © 2026 Vigneshwaran B &nbsp;·&nbsp; Pudukkottai, Tamil Nadu, India
+</footer>
+
+</body>
+</html>
